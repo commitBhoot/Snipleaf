@@ -1,5 +1,7 @@
 # Snipleaf
 
+**Try it: [commitbhoot.github.io/Snipleaf](https://commitbhoot.github.io/Snipleaf/)**
+
 Send an AI model fewer tokens and keep the part that matters. Snipleaf picks a method for each kind of text:
 
 | Text | Method | Loses anything? |
@@ -57,7 +59,7 @@ short = compress(text, question, budget=1000, path="app.log").text
 
 ## Publish
 
-- **Website:** push to GitHub, then choose Settings > Pages > Source: GitHub Actions. The workflow runs the tests and publishes `web/`.
+- **Website:** push to GitHub. The workflow runs the tests and publishes `web/` as the `gh-pages` branch, which GitHub Pages serves.
 - **Hugging Face:** `python scripts/publish_space.py yourname/snipleaf` uploads the built page to a free static Space (private until you add `--public`).
 - **AWS:** paste `scripts/ec2.sh` into User data when you launch an EC2 server. It starts the site, the agent and Redis behind HTTPS. Not yet tried on a real server.
 - **Agent:** `render.yaml` describes the app and its Redis store for Render, and `docker-compose.yml` runs both locally.

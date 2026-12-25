@@ -59,6 +59,7 @@ short = compress(text, question, budget=1000, path="app.log").text
 
 - **Website:** push to GitHub, then choose Settings > Pages > Source: GitHub Actions. The workflow runs the tests and publishes `web/`.
 - **Hugging Face:** `python scripts/publish_space.py yourname/snipleaf` uploads the built page to a free static Space (private until you add `--public`).
+- **AWS:** paste `scripts/ec2.sh` into User data when you launch an EC2 server. It starts the site, the agent and Redis behind HTTPS. Not yet tried on a real server.
 - **Agent:** `render.yaml` describes the app and its Redis store for Render, and `docker-compose.yml` runs both locally.
 
 ## Benchmarks

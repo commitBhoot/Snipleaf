@@ -1,7 +1,8 @@
 import '../css/pages/home.css'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import answers from '../data/answers.json'
 import { to } from '../router'
+import { loghub } from './benchmarks/data'
 import { Close } from './home/Close'
 import { Features } from './home/Features'
 import { Models, range } from './home/Models'
@@ -10,6 +11,12 @@ import { Results } from './home/Results'
 import { Winnow } from './home/Winnow'
 
 const excerpt = answers.rows.find(r => r.short === 'Excerpt')!
+
+/** What each public log saves, best at both ends and lowest in the middle, stretched so the differences show. */
+const shares = loghub.map(l => 1 - l.after / l.before).sort((a, b) => b - a)
+const low = shares.at(-1)!
+const heights = shares.map(s => Math.round(18 + 74 * (s - low) / (shares[0] - low)))
+const columns = [...heights.filter((_, i) => i % 2 === 0), ...heights.filter((_, i) => i % 2).reverse()]
 
 function Part({ id, title, lead, children }: { id: string; title: ReactNode; lead?: ReactNode; children: ReactNode }) {
   return (
@@ -23,12 +30,15 @@ function Part({ id, title, lead, children }: { id: string; title: ReactNode; lea
 export default function Home() {
   return (
     <>
+      <div className="home-top">
+      <div className="home-columns" aria-hidden="true">{columns.map((h, i) => <i key={i} style={{ '--h': h, '--n': Math.min(i, columns.length - 1 - i) } as CSSProperties} />)}</div>
       <header className="wrap home-hero">
         <h1 tabIndex={-1}>Cut the tokens. <em>Keep the answer.</em></h1>
         <p className="lead">Shorter logs, JSON and code for any AI model.</p>
         <div className="buttons"><a className="button main big" href={to('playground')}>Try it on your text</a><a className="button big" href={to('benchmarks')}>See the benchmarks</a></div>
       </header>
       <div className="wrap home-show"><Winnow /></div>
+      </div>
 
       <Part id="results" title={<>Far fewer tokens, <em>nearly the same score</em></>}><Results /></Part>
       <Part id="features" title={<>What it <em>does</em></>} lead="Measured results first, then how it gets them."><Features /></Part>

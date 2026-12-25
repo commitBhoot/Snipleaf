@@ -48,9 +48,9 @@ const root = document.documentElement
 const wanted = new URLSearchParams(location.search).get(THEME)
 const paint = (dark: boolean) => {
   root.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0a0a' : '#ffffff')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#080808' : '#ffffff')
 }
-paint((wanted ?? (() => { try { return localStorage.getItem(THEME) } catch { return null } })()) === 'dark')
+paint((wanted ?? (() => { try { return localStorage.getItem(THEME) } catch { return null } })()) !== 'light')
 export const isDark = () => root.dataset.theme === 'dark'
 export function switchTheme(after: () => void) {
   swap('theme', () => {

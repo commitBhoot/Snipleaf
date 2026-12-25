@@ -6,7 +6,8 @@
   /* Melts into the page colour, slowly at both ends, so the next section starts without an edge */
   mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / .06) calc(var(--melt) * .16), rgb(0 0 0 / .24) calc(var(--melt) * .34), rgb(0 0 0 / .56) calc(var(--melt) * .56), rgb(0 0 0 / .86) calc(var(--melt) * .78), #000 var(--melt)); }
 .home-top + .section { padding-top: 0; }
-.home-columns i { flex: 1; height: calc(var(--h) * 1%); background: linear-gradient(to top, var(--act) 46%, transparent); transform-origin: bottom; }
+.home-columns i { flex: 1; height: calc(var(--h) * 1%); background: linear-gradient(to top, var(--tone, var(--act)) 46%, transparent); transform-origin: bottom; }
+.home-columns i:is(:nth-child(-n+8):nth-child(even), :nth-child(n+9):nth-child(odd)) { --tone: var(--khaki); }
 [data-motion='on'] .home-columns i { animation: home-rise 1.1s var(--ease) both; animation-delay: calc(var(--n) * 45ms); }
 @keyframes home-rise { from { transform: scaleY(0); } }
 @media (max-width: 700px) { .home-columns i:nth-child(even) { display: none; } }
@@ -75,7 +76,7 @@
 .won-logs { display: flex; gap: 7px; height: 92px; }
 .won-logs i { flex: 1; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--c-other) 22%, var(--desk)); }
 .won-logs i::after { content: ''; display: block; height: 100%; border-radius: 6px; background: var(--c-ours); transform: scaleY(var(--v)); transform-origin: bottom; }
-.won .does-bar { height: 12px; border-radius: 6px; } .won .does-bar i { border-radius: 6px; }
+.won .does-bar { background: var(--desk); height: 12px; border-radius: 6px; } .won .does-bar i { border-radius: 6px; }
 .won-scale { display: flex; justify-content: space-between; margin-top: 7px; color: var(--soft); font-size: var(--t-small); }
 .does-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .does h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); font-weight: 600; }
@@ -138,8 +139,8 @@
 .note-pick button { min-height: 40px; padding: 8px 18px; border-radius: 99px; background: none; box-shadow: none; color: var(--soft); font-size: var(--t-small); }
 .note-pick [aria-pressed='true'] { background: var(--text); color: var(--desk); }
 .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(22px, 3vw, 44px); }
-.note { --paper: #ff9a47; --paper-low: #f47920; --lean: -2.2deg; position: relative; z-index: 0; rotate: var(--lean); color: #1b1a17; }
-.note:nth-child(2) { --paper: #ffdcbc; --paper-low: #ffc592; --lean: 1.6deg; margin-top: 18px; } .note:nth-child(3) { --paper: #f7f5f3; --paper-low: #e2deda; --lean: -1.1deg; }
+.note { --paper: #cdbfe4; --paper-low: #baa9d5; --lean: -2.2deg; position: relative; z-index: 0; rotate: var(--lean); color: #1b1a17; }
+.note:nth-child(2) { --paper: #d9c8b4; --paper-low: #c4ad93; --lean: 1.6deg; margin-top: 18px; } .note:nth-child(3) { --paper: #fffdf9; --paper-low: #ede5d9; --lean: -1.1deg; }
 .note > div { display: flex; flex-direction: column; align-items: flex-start; height: 100%; min-height: 300px; padding: 44px 26px 22px; border-radius: 3px 3px 60px 4px / 3px 3px 14px 4px; background: linear-gradient(168deg, var(--paper) 55%, var(--paper-low)); box-shadow: inset 0 26px 22px -22px rgb(60 40 0 / .14); }
 /* The shadow of a corner that lifts off the wall */
 .note::before { content: ''; position: absolute; z-index: -1; right: 8px; bottom: 9px; width: 62%; height: 34px; box-shadow: 0 16px 18px rgb(17 24 39 / .4); rotate: 4deg; transform-origin: right; }

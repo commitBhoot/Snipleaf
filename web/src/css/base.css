@@ -22,7 +22,7 @@ b, strong { font-weight: 600; }
 code, pre, kbd, samp { font-family: var(--mono); font-size: .9em; }
 :not(pre) > code { padding: .1em .35em; border-radius: 4px; background: var(--raise); overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--act-text); outline-offset: 3px; }
-::selection { background: #f47920; color: #0a0a0a; }
+::selection { background: #baa9d5; color: #1c1621; }
 .icon { min-width: 42px; padding: 0; }
 /* A real application window, always dark: the one large object on a page. */
 .window { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--window); box-shadow: 0 30px 70px -20px rgb(17 24 39 / .38); }
@@ -80,7 +80,7 @@ button[aria-pressed='true'] { --face: var(--text); --edge: transparent; color: v
 .button.main, button.main { --face: var(--main); --side: var(--main-side); --edge: transparent; --shine: rgb(255 255 255 / .22); color: var(--main-text); font-weight: 600; }
 .button.main:hover, button.main:hover { --face: var(--main-hover); }
 .button.act, button.act { --face: var(--act); --side: var(--act-side); --edge: transparent; --shine: rgb(255 255 255 / .35); color: var(--ink); font-weight: 600; }
-.button.act:hover, button.act:hover { --face: #ff8f3d; }
+.button.act:hover, button.act:hover { --face: #cdbfe4; }
 .button.big { min-height: 54px; padding-inline: 26px; border-radius: 13px; font-size: 1.0625rem; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 button.plain { min-height: 36px; padding: 6px 8px; background: none; box-shadow: none; transform: none; color: var(--soft); font-size: var(--t-small); }

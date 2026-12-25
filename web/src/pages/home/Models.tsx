@@ -19,7 +19,7 @@ const [low, high] = [Math.min(...share), Math.max(...share)]
 export const range = low === high ? `${low}%` : `${low} to ${high}%`
 
 /** Bright enough for the dark name on top, in both looks. */
-const COLORS = ['#f47920', '#ffffff', '#ffb877', '#d5d1cd', '#ff9a47', '#ffe0c4', '#b3aeaa']
+const COLORS = ['#baa9d5', '#ffffff', '#c9b196', '#e8e2ee', '#a893ca', '#e6d8c7', '#ae9479']
 const INK = '#161513'
 const CORNER = 40
 

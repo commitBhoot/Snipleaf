@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snipleaf-server"
+version = "0.1.0"
+description = "LangGraph pipeline and API around the snipleaf engine."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["snipleaf", "fastapi>=0.115", "uvicorn[standard]>=0.30", "langgraph>=1.0,<2", "anthropic>=2,<3", "openai>=3,<4", "redis>=5"]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "fakeredis"]
+
+[tool.setuptools]
+packages = ["snipleaf_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../engine"]

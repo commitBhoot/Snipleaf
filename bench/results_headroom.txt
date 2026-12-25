@@ -1,0 +1,10 @@
+file                  full |  Headroom  saved    kept |  H. tuned  saved    kept |    ours  saved    kept
+subprocess.py        18287 |     18287     0%   10/10 |     18287     0%   10/10 |    1488    92%   10/10   ['router:protected:user_message', 'router:protected:recent_code'] ['router:protected:user_message']
+http/client.py       12980 |     12980     0%   10/10 |     12980     0%   10/10 |    1486    89%    9/10   ['router:protected:user_message', 'router:protected:recent_code'] ['router:protected:user_message']
+headroom README       9582 |      9582     0%     8/8 |      9582     0%     8/8 |    1385    86%     8/8   ['router:protected:user_message'] ['router:protected:user_message']
+HDFS.log             96898 |       703    99%      1% |       703    99%      1% |   66062    32%    100%   ['router:protected:user_message', 'router:log:0.01'] ['router:protected:user_message', 'router:log:0.01']
+OpenSSH.log          84716 |      4067    95%      5% |      4067    95%      5% |   44590    47%    100%   ['router:protected:user_message', 'router:log:0.05'] ['router:protected:user_message', 'router:log:0.05']
+Apache.log           64500 |     64500     0%    100% |     64500     0%    100% |   24793    62%    100%   ['router:protected:user_message'] ['router:protected:user_message']
+kr.json             106249 |     73650    31%     n/a |     73650    31%     n/a |    9404    91%    100%   ['router:protected:user_message', 'router:smart_crusher:0.64'] ['router:protected:user_message', 'router:smart_crusher:0.64']
+
+kept: questions whose answer text survived; for logs, distinct original lines still readable word for word (ours decodes back exactly).

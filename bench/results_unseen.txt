@@ -1,0 +1,17 @@
+
+subprocess.py: 18287 tokens, 10 questions
+  budget 500: kept 10/10  first-500-tokens 0/10  saved 97%  30 ms 
+  budget 1000: kept 10/10  first-1000-tokens 1/10  saved 95%  35 ms 
+  budget 1500: kept 10/10  first-1500-tokens 1/10  saved 92%  35 ms 
+
+http/client.py: 12980 tokens, 10 questions
+  budget 500: kept 8/10  first-500-tokens 0/10  saved 96%  23 ms missed: ['limit on number of headers', 'default https port']
+  budget 1000: kept 8/10  first-1000-tokens 2/10  saved 92%  24 ms missed: ['limit on number of headers', 'default https port']
+  budget 1500: kept 9/10  first-1500-tokens 2/10  saved 89%  24 ms missed: ['limit on number of headers']
+
+headroom README: 9582 tokens, 8 questions
+  budget 500: kept 8/8  first-500-tokens 0/8  saved 95%  15 ms 
+  budget 1000: kept 8/8  first-1000-tokens 2/8  saved 90%  14 ms 
+  budget 1500: kept 8/8  first-1500-tokens 4/8  saved 86%  15 ms 
+
+TOTAL {500: '26/28', 1000: '26/28', 1500: '27/28'}

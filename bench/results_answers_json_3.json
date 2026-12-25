@@ -1,0 +1,20 @@
+{
+ "model": "gpt-6-luna",
+ "json": {
+  "questions": 100,
+  "full": 98,
+  "short": 98,
+  "fullRange": [
+   93.0,
+   99.4
+  ],
+  "shortRange": [
+   93.0,
+   99.4
+  ],
+  "onlyFull": 2,
+  "onlyShort": 2,
+  "fullTokens": 1137322,
+  "shortTokens": 229399
+ }
+}

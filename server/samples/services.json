@@ -1,0 +1,686 @@
+[
+  {
+    "name": "auth",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/auth",
+    "health_url": "https://auth.internal.example.com/healthz",
+    "image": "registry.example.com/shop/auth:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "billing",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/billing",
+    "health_url": "https://billing.internal.example.com/healthz",
+    "image": "registry.example.com/shop/billing:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "cart",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/cart",
+    "health_url": "https://cart.internal.example.com/healthz",
+    "image": "registry.example.com/shop/cart:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "catalog",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/catalog",
+    "health_url": "https://catalog.internal.example.com/healthz",
+    "image": "registry.example.com/shop/catalog:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "checkout",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/checkout",
+    "health_url": "https://checkout.internal.example.com/healthz",
+    "image": "registry.example.com/shop/checkout:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "email",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/email",
+    "health_url": "https://email.internal.example.com/healthz",
+    "image": "registry.example.com/shop/email:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "exports",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/exports",
+    "health_url": "https://exports.internal.example.com/healthz",
+    "image": "registry.example.com/shop/exports:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "feature-flags",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/feature-flags",
+    "health_url": "https://feature-flags.internal.example.com/healthz",
+    "image": "registry.example.com/shop/feature-flags:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "gateway",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/gateway",
+    "health_url": "https://gateway.internal.example.com/healthz",
+    "image": "registry.example.com/shop/gateway:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "images",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/images",
+    "health_url": "https://images.internal.example.com/healthz",
+    "image": "registry.example.com/shop/images:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "inventory",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/inventory",
+    "health_url": "https://inventory.internal.example.com/healthz",
+    "image": "registry.example.com/shop/inventory:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "invoices",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/invoices",
+    "health_url": "https://invoices.internal.example.com/healthz",
+    "image": "registry.example.com/shop/invoices:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "ledger",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/ledger",
+    "health_url": "https://ledger.internal.example.com/healthz",
+    "image": "registry.example.com/shop/ledger:2026.11",
+    "region": "eu-west-1",
+    "replicas": 1,
+    "autoscaling": {
+      "enabled": false,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "media",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/media",
+    "health_url": "https://media.internal.example.com/healthz",
+    "image": "registry.example.com/shop/media:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "notifications",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/notifications",
+    "health_url": "https://notifications.internal.example.com/healthz",
+    "image": "registry.example.com/shop/notifications:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "orders",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/orders",
+    "health_url": "https://orders.internal.example.com/healthz",
+    "image": "registry.example.com/shop/orders:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "payments",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/payments",
+    "health_url": "https://payments.internal.example.com/healthz",
+    "image": "registry.example.com/shop/payments:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "pricing",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/pricing",
+    "health_url": "https://pricing.internal.example.com/healthz",
+    "image": "registry.example.com/shop/pricing:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "profiles",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/profiles",
+    "health_url": "https://profiles.internal.example.com/healthz",
+    "image": "registry.example.com/shop/profiles:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "promos",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/promos",
+    "health_url": "https://promos.internal.example.com/healthz",
+    "image": "registry.example.com/shop/promos:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "ratings",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/ratings",
+    "health_url": "https://ratings.internal.example.com/healthz",
+    "image": "registry.example.com/shop/ratings:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "recommendations",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/recommendations",
+    "health_url": "https://recommendations.internal.example.com/healthz",
+    "image": "registry.example.com/shop/recommendations:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "refunds",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/refunds",
+    "health_url": "https://refunds.internal.example.com/healthz",
+    "image": "registry.example.com/shop/refunds:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "reports",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/reports",
+    "health_url": "https://reports.internal.example.com/healthz",
+    "image": "registry.example.com/shop/reports:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "returns",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/returns",
+    "health_url": "https://returns.internal.example.com/healthz",
+    "image": "registry.example.com/shop/returns:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "search",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/search",
+    "health_url": "https://search.internal.example.com/healthz",
+    "image": "registry.example.com/shop/search:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "sessions",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/sessions",
+    "health_url": "https://sessions.internal.example.com/healthz",
+    "image": "registry.example.com/shop/sessions:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "shipping",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/shipping",
+    "health_url": "https://shipping.internal.example.com/healthz",
+    "image": "registry.example.com/shop/shipping:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "sms",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/sms",
+    "health_url": "https://sms.internal.example.com/healthz",
+    "image": "registry.example.com/shop/sms:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "subscriptions",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/subscriptions",
+    "health_url": "https://subscriptions.internal.example.com/healthz",
+    "image": "registry.example.com/shop/subscriptions:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "support",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/support",
+    "health_url": "https://support.internal.example.com/healthz",
+    "image": "registry.example.com/shop/support:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "tax",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/tax",
+    "health_url": "https://tax.internal.example.com/healthz",
+    "image": "registry.example.com/shop/tax:2026.11",
+    "region": "eu-west-1",
+    "replicas": 1,
+    "autoscaling": {
+      "enabled": false,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "tracking",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/tracking",
+    "health_url": "https://tracking.internal.example.com/healthz",
+    "image": "registry.example.com/shop/tracking:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "uploads",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/uploads",
+    "health_url": "https://uploads.internal.example.com/healthz",
+    "image": "registry.example.com/shop/uploads:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "users",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/users",
+    "health_url": "https://users.internal.example.com/healthz",
+    "image": "registry.example.com/shop/users:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "vouchers",
+    "owner": {
+      "email": "sam.okoro@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/vouchers",
+    "health_url": "https://vouchers.internal.example.com/healthz",
+    "image": "registry.example.com/shop/vouchers:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "warehouse",
+    "owner": {
+      "email": "ana.ruiz@example.com",
+      "team": "commerce"
+    },
+    "repository": "https://git.example.com/shop/warehouse",
+    "health_url": "https://warehouse.internal.example.com/healthz",
+    "image": "registry.example.com/shop/warehouse:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  },
+  {
+    "name": "webhooks",
+    "owner": {
+      "email": "li.wei@example.com",
+      "team": "platform"
+    },
+    "repository": "https://git.example.com/shop/webhooks",
+    "health_url": "https://webhooks.internal.example.com/healthz",
+    "image": "registry.example.com/shop/webhooks:2026.11",
+    "region": "eu-west-1",
+    "replicas": 3,
+    "autoscaling": {
+      "enabled": true,
+      "max": 10
+    },
+    "tls": true,
+    "log_level": "info"
+  }
+]

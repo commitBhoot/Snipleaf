@@ -1,0 +1,1043 @@
+{
+ "measured": "2026-12-25",
+ "machine": {
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+  "threads": 12,
+  "ramGb": 16,
+  "os": "Windows 10",
+  "python": "3.12.16",
+  "libraries": {
+   "tiktoken": "0.14.0",
+   "tokenizers": "1.0.0"
+  }
+ },
+ "budget": 1500,
+ "compress": [
+  {
+   "file": "incident.log",
+   "kind": "Server log",
+   "method": "selected",
+   "before": 41941,
+   "after": 1472,
+   "latency": {
+    "p50": 109.783,
+    "min": 98.601,
+    "max": 113.556,
+    "runs": 25
+   },
+   "tokensPerSecond": 382035,
+   "peakMb": 1.45,
+   "stages": [
+    {
+     "stage": "Count tokens",
+     "ms": 12.906
+    },
+    {
+     "stage": "Detect type",
+     "ms": 0.03
+    },
+    {
+     "stage": "Pack and verify",
+     "ms": 54.459
+    },
+    {
+     "stage": "Count log levels",
+     "ms": 1.934
+    },
+    {
+     "stage": "Collect alerts",
+     "ms": 4.832
+    },
+    {
+     "stage": "Rank and select",
+     "ms": 39.729
+    },
+    {
+     "stage": "Other",
+     "ms": 0.02
+    }
+   ]
+  },
+  {
+   "file": "services.json",
+   "kind": "JSON",
+   "method": "packed-json",
+   "before": 5170,
+   "after": 629,
+   "latency": {
+    "p50": 5.673,
+    "min": 5.548,
+    "max": 5.789,
+    "runs": 25
+   },
+   "tokensPerSecond": 911334,
+   "peakMb": 0.25,
+   "stages": [
+    {
+     "stage": "Count tokens",
+     "ms": 1.256
+    },
+    {
+     "stage": "Detect type",
+     "ms": 0.096
+    },
+    {
+     "stage": "Pack and verify",
+     "ms": 4.376
+    },
+    {
+     "stage": "Other",
+     "ms": 0.006
+    }
+   ]
+  },
+  {
+   "file": "select.py",
+   "kind": "Python code",
+   "method": "selected",
+   "before": 6465,
+   "after": 1427,
+   "latency": {
+    "p50": 15.833,
+    "min": 14.005,
+    "max": 16.117,
+    "runs": 25
+   },
+   "tokensPerSecond": 408317,
+   "peakMb": 3.13,
+   "stages": [
+    {
+     "stage": "Count tokens",
+     "ms": 2.918
+    },
+    {
+     "stage": "Detect type",
+     "ms": 0.015
+    },
+    {
+     "stage": "Rank and select",
+     "ms": 11.647
+    },
+    {
+     "stage": "Other",
+     "ms": 0.007
+    }
+   ]
+  }
+ ],
+ "logs": [
+  {
+   "name": "Android",
+   "bytes": 279076,
+   "before": 101046,
+   "pack": {
+    "p50": 111.344,
+    "min": 102.552,
+    "max": 115.221,
+    "runs": 5
+   },
+   "peakMb": 3.11,
+   "after": 34775,
+   "unpack": {
+    "p50": 5.269,
+    "min": 5.181,
+    "max": 5.382,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Apache",
+   "bytes": 171239,
+   "before": 64500,
+   "pack": {
+    "p50": 70.246,
+    "min": 69.44,
+    "max": 70.364,
+    "runs": 5
+   },
+   "peakMb": 2.07,
+   "after": 21667,
+   "unpack": {
+    "p50": 3.085,
+    "min": 3.046,
+    "max": 3.224,
+    "runs": 5
+   }
+  },
+  {
+   "name": "BGL",
+   "bytes": 317150,
+   "before": 141671,
+   "pack": {
+    "p50": 173.919,
+    "min": 160.29,
+    "max": 177.887,
+    "runs": 5
+   },
+   "peakMb": 4.68,
+   "after": 92269,
+   "unpack": {
+    "p50": 8.29,
+    "min": 7.604,
+    "max": 14.837,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Hadoop",
+   "bytes": 384948,
+   "before": 128687,
+   "pack": {
+    "p50": 123.227,
+    "min": 118.26,
+    "max": 130.168,
+    "runs": 5
+   },
+   "peakMb": 4.2,
+   "after": 30141,
+   "unpack": {
+    "p50": 5.482,
+    "min": 5.324,
+    "max": 5.566,
+    "runs": 5
+   }
+  },
+  {
+   "name": "HDFS",
+   "bytes": 287848,
+   "before": 96898,
+   "pack": {
+    "p50": 129.697,
+    "min": 124.988,
+    "max": 132.598,
+    "runs": 5
+   },
+   "peakMb": 3.59,
+   "after": 63838,
+   "unpack": {
+    "p50": 4.644,
+    "min": 4.595,
+    "max": 4.759,
+    "runs": 5
+   }
+  },
+  {
+   "name": "HealthApp",
+   "bytes": 187456,
+   "before": 72555,
+   "pack": {
+    "p50": 91.896,
+    "min": 85.483,
+    "max": 93.228,
+    "runs": 5
+   },
+   "peakMb": 2.65,
+   "after": 46551,
+   "unpack": {
+    "p50": 3.467,
+    "min": 3.404,
+    "max": 3.51,
+    "runs": 5
+   }
+  },
+  {
+   "name": "HPC",
+   "bytes": 151178,
+   "before": 45422,
+   "pack": {
+    "p50": 80.049,
+    "min": 73.598,
+    "max": 95.513,
+    "runs": 5
+   },
+   "peakMb": 1.73,
+   "after": 28452,
+   "unpack": {
+    "p50": 5.777,
+    "min": 5.542,
+    "max": 7.183,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Linux",
+   "bytes": 216485,
+   "before": 86361,
+   "pack": {
+    "p50": 102.819,
+    "min": 96.476,
+    "max": 103.966,
+    "runs": 5
+   },
+   "peakMb": 2.87,
+   "after": 32687,
+   "unpack": {
+    "p50": 6.838,
+    "min": 6.676,
+    "max": 7.052,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Mac",
+   "bytes": 319414,
+   "before": 110735,
+   "pack": {
+    "p50": 151.213,
+    "min": 135.78,
+    "max": 159.488,
+    "runs": 5
+   },
+   "peakMb": 3.72,
+   "after": 50478,
+   "unpack": {
+    "p50": 7.512,
+    "min": 7.494,
+    "max": 7.815,
+    "runs": 5
+   }
+  },
+  {
+   "name": "OpenSSH",
+   "bytes": 225216,
+   "before": 84716,
+   "pack": {
+    "p50": 98.294,
+    "min": 92.119,
+    "max": 103.957,
+    "runs": 5
+   },
+   "peakMb": 2.85,
+   "after": 34361,
+   "unpack": {
+    "p50": 3.548,
+    "min": 3.336,
+    "max": 5.084,
+    "runs": 5
+   }
+  },
+  {
+   "name": "OpenStack",
+   "bytes": 595119,
+   "before": 298337,
+   "pack": {
+    "p50": 204.74,
+    "min": 198.393,
+    "max": 214.459,
+    "runs": 5
+   },
+   "peakMb": 7.71,
+   "after": 77356,
+   "unpack": {
+    "p50": 4.745,
+    "min": 4.542,
+    "max": 4.794,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Proxifier",
+   "bytes": 236962,
+   "before": 88691,
+   "pack": {
+    "p50": 104.126,
+    "min": 93.108,
+    "max": 105.832,
+    "runs": 5
+   },
+   "peakMb": 2.9,
+   "after": 36294,
+   "unpack": {
+    "p50": 3.79,
+    "min": 3.644,
+    "max": 4.173,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Spark",
+   "bytes": 196268,
+   "before": 70536,
+   "pack": {
+    "p50": 88.847,
+    "min": 85.813,
+    "max": 100.359,
+    "runs": 5
+   },
+   "peakMb": 2.32,
+   "after": 33201,
+   "unpack": {
+    "p50": 4.138,
+    "min": 4.095,
+    "max": 4.196,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Thunderbird",
+   "bytes": 325192,
+   "before": 130560,
+   "pack": {
+    "p50": 145.81,
+    "min": 139.691,
+    "max": 153.709,
+    "runs": 5
+   },
+   "peakMb": 4.16,
+   "after": 49451,
+   "unpack": {
+    "p50": 9.432,
+    "min": 7.942,
+    "max": 15.244,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Windows",
+   "bytes": 285433,
+   "before": 86625,
+   "pack": {
+    "p50": 125.147,
+    "min": 116.33,
+    "max": 125.693,
+    "runs": 5
+   },
+   "peakMb": 2.94,
+   "after": 42872,
+   "unpack": {
+    "p50": 3.681,
+    "min": 3.659,
+    "max": 3.879,
+    "runs": 5
+   }
+  },
+  {
+   "name": "Zookeeper",
+   "bytes": 279891,
+   "before": 108318,
+   "pack": {
+    "p50": 115.746,
+    "min": 111.382,
+    "max": 141.435,
+    "runs": 5
+   },
+   "peakMb": 3.4,
+   "after": 44569,
+   "unpack": {
+    "p50": 6.677,
+    "min": 6.659,
+    "max": 6.917,
+    "runs": 5
+   }
+  }
+ ],
+ "scaling": [
+  {
+   "kind": "Server log",
+   "tokens": 889,
+   "method": "packed-log",
+   "latency": {
+    "p50": 1.128,
+    "min": 1.098,
+    "max": 1.464,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Server log",
+   "tokens": 3047,
+   "method": "packed-log",
+   "latency": {
+    "p50": 3.53,
+    "min": 3.29,
+    "max": 4.008,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Server log",
+   "tokens": 9829,
+   "method": "selected",
+   "latency": {
+    "p50": 23.839,
+    "min": 23.179,
+    "max": 29.059,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Server log",
+   "tokens": 30005,
+   "method": "selected",
+   "latency": {
+    "p50": 64.563,
+    "min": 59.659,
+    "max": 77.924,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Server log",
+   "tokens": 100115,
+   "method": "selected",
+   "latency": {
+    "p50": 163.796,
+    "min": 149.315,
+    "max": 178.518,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Python code",
+   "tokens": 1032,
+   "method": "full",
+   "latency": {
+    "p50": 0.665,
+    "min": 0.659,
+    "max": 0.826,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Python code",
+   "tokens": 3095,
+   "method": "selected",
+   "latency": {
+    "p50": 10.531,
+    "min": 9.855,
+    "max": 14.883,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Python code",
+   "tokens": 9757,
+   "method": "selected",
+   "latency": {
+    "p50": 21.298,
+    "min": 20.518,
+    "max": 39.648,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Python code",
+   "tokens": 27637,
+   "method": "selected",
+   "latency": {
+    "p50": 87.815,
+    "min": 76.371,
+    "max": 103.446,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Python code",
+   "tokens": 97596,
+   "method": "selected",
+   "latency": {
+    "p50": 325.444,
+    "min": 318.826,
+    "max": 345.102,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Prose",
+   "tokens": 898,
+   "method": "full",
+   "latency": {
+    "p50": 0.572,
+    "min": 0.554,
+    "max": 0.789,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Prose",
+   "tokens": 3084,
+   "method": "selected",
+   "latency": {
+    "p50": 5.999,
+    "min": 5.793,
+    "max": 8.4,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Prose",
+   "tokens": 10115,
+   "method": "selected",
+   "latency": {
+    "p50": 19.778,
+    "min": 19.37,
+    "max": 33.763,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Prose",
+   "tokens": 31171,
+   "method": "selected",
+   "latency": {
+    "p50": 65.474,
+    "min": 62.277,
+    "max": 69.187,
+    "runs": 7
+   }
+  },
+  {
+   "kind": "Prose",
+   "tokens": 101366,
+   "method": "selected",
+   "latency": {
+    "p50": 194.105,
+    "min": 179.856,
+    "max": 215.199,
+    "runs": 7
+   }
+  }
+ ],
+ "tokenizerText": {
+  "runs": 8,
+  "charactersPerRun": 600000,
+  "parts": [
+   "Server logs",
+   "Python code",
+   "Prose"
+  ]
+ },
+ "tokenizers": [
+  {
+   "name": "o200k_base",
+   "org": "OpenAI",
+   "vocab": 200019,
+   "tokens": 1321642,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 39.335,
+    "min": 34.756,
+    "max": 42.543,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 6.571,
+    "min": 5.561,
+    "max": 7.552,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 15.2,
+   "decodeMbPerSecond": 90.91,
+   "encodeTokensPerSecond": 4183680,
+   "decodeTokensPerSecond": 25016316,
+   "exactRoundTrip": true,
+   "library": "tiktoken"
+  },
+  {
+   "name": "cl100k_base",
+   "org": "OpenAI",
+   "vocab": 100277,
+   "tokens": 1326758,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 55.969,
+    "min": 50.578,
+    "max": 64.88,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 6.314,
+    "min": 5.633,
+    "max": 8.402,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 10.64,
+   "decodeMbPerSecond": 91.49,
+   "encodeTokensPerSecond": 2938178,
+   "decodeTokensPerSecond": 25272399,
+   "exactRoundTrip": true,
+   "library": "tiktoken"
+  },
+  {
+   "name": "gpt-oss-20b",
+   "org": "OpenAI (open weights)",
+   "vocab": 200019,
+   "tokens": 1321642,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 9.824,
+    "min": 8.67,
+    "max": 13.05,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 6.046,
+    "min": 5.756,
+    "max": 6.772,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 59.08,
+   "decodeMbPerSecond": 98.82,
+   "encodeTokensPerSecond": 16257979,
+   "decodeTokensPerSecond": 27193049,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "Qwen3.8-Flash-Next",
+   "org": "Alibaba Qwen",
+   "vocab": 248077,
+   "tokens": 1607772,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 37.842,
+    "min": 34.384,
+    "max": 39.748,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 6.735,
+    "min": 6.359,
+    "max": 7.23,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 16.03,
+   "decodeMbPerSecond": 89.09,
+   "encodeTokensPerSecond": 5367137,
+   "decodeTokensPerSecond": 29821657,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash",
+   "org": "DeepSeek",
+   "vocab": 129283,
+   "tokens": 1374424,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 9.748,
+    "min": 8.815,
+    "max": 13.913,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 7.867,
+    "min": 6.473,
+    "max": 10.384,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 55.87,
+   "decodeMbPerSecond": 74.65,
+   "encodeTokensPerSecond": 15986619,
+   "decodeTokensPerSecond": 21363052,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "GLM-5.3-Flash",
+   "org": "Z.ai",
+   "vocab": 154856,
+   "tokens": 1370559,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 9.308,
+    "min": 9.165,
+    "max": 12.45,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 5.979,
+    "min": 5.319,
+    "max": 6.666,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 61.97,
+   "decodeMbPerSecond": 99.81,
+   "encodeTokensPerSecond": 17684267,
+   "decodeTokensPerSecond": 28482521,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "MiniMax-M3.1-Flash",
+   "org": "MiniMax",
+   "vocab": 200061,
+   "tokens": 1321415,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 9.385,
+    "min": 8.87,
+    "max": 11.96,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 5.854,
+    "min": 5.354,
+    "max": 6.554,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 62.12,
+   "decodeMbPerSecond": 102.39,
+   "encodeTokensPerSecond": 17089613,
+   "decodeTokensPerSecond": 28169454,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "Mistral-Large-4-1T-A52B",
+   "org": "Mistral AI",
+   "vocab": 204800,
+   "tokens": 1363454,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 38.836,
+    "min": 32.376,
+    "max": 48.246,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 6.223,
+    "min": 5.524,
+    "max": 6.9,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 15.03,
+   "decodeMbPerSecond": 97.54,
+   "encodeTokensPerSecond": 4265338,
+   "decodeTokensPerSecond": 27689911,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "gemma-4-12B-it",
+   "org": "Google",
+   "vocab": 262144,
+   "tokens": 1678806,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 97.821,
+    "min": 77.886,
+    "max": 145.576,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 64.288,
+    "min": 59.589,
+    "max": 91.6,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 5.67,
+   "decodeMbPerSecond": 8.84,
+   "encodeTokensPerSecond": 1980720,
+   "decodeTokensPerSecond": 3089882,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "Phi-4-mini-reasoning",
+   "org": "Microsoft",
+   "vocab": 200029,
+   "tokens": 1321642,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 9.437,
+    "min": 8.391,
+    "max": 12.445,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 5.612,
+    "min": 4.975,
+    "max": 7.264,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 62.57,
+   "decodeMbPerSecond": 104.01,
+   "encodeTokensPerSecond": 17217444,
+   "decodeTokensPerSecond": 28619917,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+   "org": "NVIDIA",
+   "vocab": 131072,
+   "tokens": 1624954,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 9.517,
+    "min": 8.811,
+    "max": 12.655,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 5.842,
+    "min": 5.349,
+    "max": 6.619,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 60.66,
+   "decodeMbPerSecond": 102.19,
+   "encodeTokensPerSecond": 20521293,
+   "decodeTokensPerSecond": 34574593,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "granite-4.2-30b",
+   "org": "IBM",
+   "vocab": 100352,
+   "tokens": 1450738,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 8.079,
+    "min": 7.269,
+    "max": 11.032,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 5.247,
+    "min": 4.888,
+    "max": 5.98,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 69.86,
+   "decodeMbPerSecond": 113.19,
+   "encodeTokensPerSecond": 21101367,
+   "decodeTokensPerSecond": 34188829,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "Olmo-3.1-32B-Instruct",
+   "org": "Ai2",
+   "vocab": 100278,
+   "tokens": 1326758,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 7.207,
+    "min": 6.792,
+    "max": 8.973,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 4.578,
+    "min": 4.315,
+    "max": 5.527,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 81.29,
+   "decodeMbPerSecond": 127.51,
+   "encodeTokensPerSecond": 22455757,
+   "decodeTokensPerSecond": 35224474,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "SmolLM3-3B",
+   "org": "Hugging Face",
+   "vocab": 128256,
+   "tokens": 1326268,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 7.266,
+    "min": 6.895,
+    "max": 9.177,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 4.756,
+    "min": 4.568,
+    "max": 5.346,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 80.18,
+   "decodeMbPerSecond": 124.75,
+   "encodeTokensPerSecond": 22139484,
+   "decodeTokensPerSecond": 34448161,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "North-Micro-Vision-Instruct",
+   "org": "Cohere",
+   "vocab": 255033,
+   "tokens": 1297398,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 47.743,
+    "min": 43.601,
+    "max": 56.444,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 6.634,
+    "min": 6.562,
+    "max": 7.63,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 12.4,
+   "decodeMbPerSecond": 88.27,
+   "encodeTokensPerSecond": 3350847,
+   "decodeTokensPerSecond": 23843574,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "MiMo-V2.6-Flash-RL",
+   "org": "Xiaomi",
+   "vocab": 151675,
+   "tokens": 1579679,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 7.265,
+    "min": 7.053,
+    "max": 9.201,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 4.979,
+    "min": 4.666,
+    "max": 5.788,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 79.89,
+   "decodeMbPerSecond": 117.45,
+   "encodeTokensPerSecond": 26275389,
+   "decodeTokensPerSecond": 38630798,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  },
+  {
+   "name": "Step-3.7-Flash",
+   "org": "StepFun",
+   "vocab": 128818,
+   "tokens": 1374424,
+   "bytes": 4802911,
+   "encode": {
+    "p50": 7.441,
+    "min": 7.18,
+    "max": 9.33,
+    "runs": 8
+   },
+   "decode": {
+    "p50": 5.775,
+    "min": 5.434,
+    "max": 6.378,
+    "runs": 8
+   },
+   "encodeMbPerSecond": 78.22,
+   "decodeMbPerSecond": 103.89,
+   "encodeTokensPerSecond": 22383480,
+   "decodeTokensPerSecond": 29729682,
+   "exactRoundTrip": true,
+   "library": "tokenizers"
+  }
+ ],
+ "skipped": [
+  {
+   "name": "Kimi-K3.1-Pro",
+   "why": "runs with our own split rule, so its speed is not comparable"
+  }
+ ]
+}

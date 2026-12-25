@@ -1,0 +1,19 @@
+{'budget': 250, 'ours': {'kept': 90.6, 'range': [88.6, 92.3], 'sent': 244}, 'sentences': {'kept': 84.5, 'range': [82.1, 86.6], 'sent': 240}, 'chunks': {'kept': 58.2, 'range': [55.1, 61.2], 'sent': 226}, 'start': {'kept': 5.1, 'range': [3.9, 6.6], 'sent': 253}}
+{'budget': 500, 'ours': {'kept': 94.8, 'range': [93.2, 96.0], 'sent': 487}, 'sentences': {'kept': 88.7, 'range': [86.6, 90.5], 'sent': 484}, 'chunks': {'kept': 72.9, 'range': [70.1, 75.6], 'sent': 460}, 'start': {'kept': 9.3, 'range': [7.7, 11.3], 'sent': 503}}
+{'budget': 1000, 'ours': {'kept': 97.2, 'range': [96.0, 98.1], 'sent': 955}, 'sentences': {'kept': 91.5, 'range': [89.6, 93.1], 'sent': 970}, 'chunks': {'kept': 81.9, 'range': [79.4, 84.2], 'sent': 958}, 'start': {'kept': 16.9, 'range': [14.7, 19.3], 'sent': 1004}}
+{'name': 'Android', 'before': 101046, 'after': 34775}
+{'name': 'Apache', 'before': 64500, 'after': 21667}
+{'name': 'BGL', 'before': 141671, 'after': 92269}
+{'name': 'HDFS', 'before': 96898, 'after': 63838}
+{'name': 'HPC', 'before': 45422, 'after': 28452}
+{'name': 'Hadoop', 'before': 128687, 'after': 30141}
+{'name': 'HealthApp', 'before': 72555, 'after': 46551}
+{'name': 'Linux', 'before': 86361, 'after': 32687}
+{'name': 'Mac', 'before': 110735, 'after': 50478}
+{'name': 'OpenSSH', 'before': 84716, 'after': 34361}
+{'name': 'OpenStack', 'before': 298337, 'after': 77356}
+{'name': 'Proxifier', 'before': 88691, 'after': 36294}
+{'name': 'Spark', 'before': 70536, 'after': 33201}
+{'name': 'Thunderbird', 'before': 130560, 'after': 49451}
+{'name': 'Windows', 'before': 86625, 'after': 42872}
+{'name': 'Zookeeper', 'before': 108318, 'after': 44569}

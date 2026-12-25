@@ -1,0 +1,23 @@
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { transition-duration: 0s !important; animation: none !important; }
+[data-motion='on'] { scroll-behavior: smooth; }
+/* Moving between pages: the old one fades up and out, the new one rises in, the bar stays still. */
+[data-motion='on']::view-transition-old(root) { animation: leave .18s ease-in both; }
+[data-motion='on']::view-transition-new(root) { animation: arrive .42s var(--ease) .1s both; }
+[data-motion='on'][data-swap='theme']::view-transition-old(root), [data-motion='on'][data-swap='theme']::view-transition-new(root) { animation-name: none; }
+[data-motion='on'][data-swap='theme']::view-transition-new(root) { animation: fade .35s ease both; }
+@keyframes leave { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+[data-motion='on'] .panel { animation: arrive-soft .28s var(--ease); }
+@keyframes arrive-soft { from { opacity: 0; transform: translateY(6px); } }
+[data-motion='on'] { interpolate-size: allow-keywords; }
+[data-motion='on'] .more::details-content { transition: block-size .3s var(--ease), content-visibility .3s allow-discrete; }
+[data-motion='on'] .chat:not([hidden]) { animation: arrive .3s var(--ease); }
+[data-motion='on'] .bar i { transition: width .45s var(--ease); }
+[data-motion='on'] [data-rise='wait'] { opacity: 0; transform: translateY(22px); }
+[data-motion='on'] [data-rise='in'] { transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--wait, 0ms); }
+[data-motion='on'] [data-rise='in'] .bar i { animation: grow .8s var(--ease) backwards; animation-delay: var(--wait, 0ms); }
+@keyframes grow { from { transform: scaleX(0); } }
+[data-motion='on'] .typing i { animation: blink 1s infinite; }
+[data-motion='on'] .typing i:nth-child(2) { animation-delay: .15s; } [data-motion='on'] .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: .25; } }

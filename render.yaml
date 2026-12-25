@@ -1,0 +1,22 @@
+# Render blueprint: the app plus a private Redis-compatible store.
+services:
+  - type: web
+    name: snipleaf
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false   # typed in the Render dashboard, never stored here
+      - key: OWNER_KEY
+        sync: false   # your password for /api/people
+      - key: DAILY_BUDGET_USD
+        value: "1.00"
+      - key: PROXY_HOPS
+        value: "1"   # unconfirmed for Render: check the X-Forwarded-For header on a test deploy before going public
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: snipleaf-store, property: connectionString }
+  - type: keyvalue
+    name: snipleaf-store
+    plan: free   # loses its data on restart, which resets the daily spend count: also set a spend limit in the Claude Console
+    ipAllowList: []   # reachable only from the app

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snipleaf"
+version = "0.1.0"
+description = "Cut the tokens an AI agent reads: lossless log/JSON packing, question-aware selection, MCP server."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["mcp>=2,<3", "tiktoken"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+meaning = ["numpy", "tokenizers>=1,<2"]
+
+[project.scripts]
+snipleaf-mcp = "snipleaf.server:main"
+
+[tool.setuptools]
+packages = ["snipleaf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

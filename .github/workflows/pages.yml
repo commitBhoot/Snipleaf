@@ -1,0 +1,57 @@
+name: Publish demo
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays: look for new models, then republish
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e engine -e "server[dev]"
+      - run: cd engine && python -m pytest -q
+      - run: cd server && python -m pytest -q
+  refresh:
+    needs: test
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e engine "tokenizers>=1,<2"
+      - run: python scripts/update_tokenizers.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}   # optional: lets it read gated models such as Llama and Gemma
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/src/data/tokenizers.json
+          git diff --cached --quiet || { git commit -m "Update tokenizer comparison"; git push; }
+  publish:
+    needs: [test, refresh]
+    if: ${{ !cancelled() && needs.test.result == 'success' }}   # a failed refresh still publishes the last good data
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+        working-directory: web
+        env:
+          VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

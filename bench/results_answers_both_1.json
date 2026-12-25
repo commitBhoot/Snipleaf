@@ -1,0 +1,37 @@
+{
+ "model": "gpt-6-luna",
+ "article": {
+  "questions": 100,
+  "full": 90,
+  "short": 86,
+  "fullRange": [
+   82.6,
+   94.5
+  ],
+  "shortRange": [
+   77.9,
+   91.5
+  ],
+  "onlyFull": 7,
+  "onlyShort": 3,
+  "fullTokens": 742559,
+  "shortTokens": 53661
+ },
+ "log": {
+  "questions": 100,
+  "full": 97,
+  "short": 91,
+  "fullRange": [
+   91.5,
+   99.0
+  ],
+  "shortRange": [
+   83.8,
+   95.2
+  ],
+  "onlyFull": 9,
+  "onlyShort": 3,
+  "fullTokens": 731149,
+  "shortTokens": 236494
+ }
+}

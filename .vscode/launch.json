@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run Snipleaf API", "type": "debugpy", "request": "launch", "module": "uvicorn", "args": ["snipleaf_server.main:app", "--port", "8000"], "python": "${workspaceFolder}/.venv/Scripts/python.exe" }
+  ]
+}

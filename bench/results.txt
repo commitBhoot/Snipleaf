@@ -1,0 +1,34 @@
+LOGS (lossless)                                before   after   saved  round-trip
+  HDFS: templates                                96897   71107   26.6%  True
+  HDFS: templates + repeat marks                 96897   66050   31.8%  True
+  OpenSSH: templates                             84716   59384   29.9%  True
+  OpenSSH: templates + repeat marks              84716   44126   47.9%  True
+  Apache: templates                              64500   42315   34.4%  True
+  Apache: templates + repeat marks               64500   24755   61.6%  True
+
+JSON: GitHub API response, 63 records
+  minify                                        106249   89288   16.0%  True
+  columnar + constants factored                 106249   56121   47.2%  True
+  columnar + constants + derived columns        106249   38291   64.0%  True
+  keep only 4 needed fields (lossy)             106249    2417   97.7%  lossy
+
+PROSE: 30 paper abstracts
+  whitespace cleanup                              8566    8533    0.4%  lossless
+  drop filler words (lossy)                       8566    7007   18.2%  lossy
+  drop vowels (lossy)                             8566   14603  -70.5%  lossy
+
+PROSE SELECTION: 8566 tokens, 20 questions. Answer kept (recall) at each token budget
+  splitter                                          2%      5%     10%     20%
+  first N tokens (truncation)                       0%      5%     15%     20%
+  fixed 400-char chunks                            40%     85%     90%     95%
+  small units alone (sentence/line block)          70%     85%     90%    100%
+  structural units (paragraph/function)             5%     95%    100%    100%
+  two-stage: structure, then small units           80%     95%    100%    100%
+
+CODE SELECTION (argparse.py): 22876 tokens, 15 questions. Answer kept (recall) at each token budget
+  splitter                                          2%      5%     10%     20%
+  first N tokens (truncation)                       0%      0%      7%      7%
+  fixed 400-char chunks                            73%     87%     87%    100%
+  small units alone (sentence/line block)          73%     73%     93%     93%
+  structural units (paragraph/function)            80%     87%     87%     93%
+  two-stage: structure, then small units           93%    100%    100%    100%

@@ -1,0 +1,134 @@
+/* Light is the default look. Dark is the visitor's switch, and `.dark` gives any block (the product window) the dark look. */
+:root, .light {
+  color-scheme: light;
+  --desk: #ffffff;
+  --panel: #fbf8f1;
+  --raise: #f0e9da;
+  --line: #dfd8c9;
+  --line-strong: #b8ae9a;
+  --text: #0a0f1c;
+  --soft: #2f3847;
+  --faint: #454e5d;
+  --window: #161719;
+
+  --bone: #e9edfb;
+  --bone-side: #bcc5e4;
+  --ink: #161513;
+  --cut-face: #ece6d9;
+  --cut-side: #d8cfbd;
+  --cut-text: #5e584c;
+  --button: #ffffff;
+  --button-hover: #faf5ea;
+  --button-side: #d9d0be;
+  --button-edge: #d9d0be;
+  --button-shine: transparent;
+  --main: #111827;
+  --main-hover: #263145;
+  --main-side: #000000;
+  --main-text: #ffffff;
+  --act: #ff6a2b;
+  --act-side: #a83a0d;
+  --act-text: #a53607;
+  --cobalt: #2338d6;
+  --cobalt-deep: #14218f;
+
+  /* Soft tiles, for the uneven feature grid only */
+  --tint-violet: #f5f0ff;
+  --tint-blue: #eaf1ff;
+  --tint-mint: #e8f8f0;
+  --tint-peach: #fff1e4;
+  --tint-rose: #fdeef3;
+  --tint-gray: #f3f5f8;
+
+  /* Background washes that blend into the page colour */
+  --wash-sky: #d2e4ff;
+  --wash-peach: #ffd8bd;
+  --wash-lilac: #e6dcff;
+  --wash-mint: #d2efd0;
+  --wash-honey: #ffebb8;
+  --ground: #f7f1e5;
+  --ink-block: #141821;
+  --ink-block-text: #fbf6ea;
+
+  /* Charts: checked for colour blindness on both looks. ours is always orange. */
+  --c-ours: #e2541c;
+  --c-other: #4a63e0;
+  --c-third: #a87a12;
+  --c-rest: #8a909c;
+  --code-string: #8a5a00;
+  --code-name: #2f47c4;
+
+  --good: #14784a;
+  --bad: #b3261e;
+}
+:root[data-theme='dark'], .dark {
+  color-scheme: dark;
+  --desk: #1a1713;
+  --panel: #141414;
+  --raise: #2b2620;
+  --line: #39332a;
+  --line-strong: #5a5244;
+  --text: #fdf9f0;
+  --soft: #dad4c8;
+  --faint: #b3ada0;
+  --window: #161616;
+  --bone: #ebe3d3;
+  --bone-side: #a89f8b;
+  --cut-face: #262624;
+  --cut-side: #0f0f0e;
+  --cut-text: #989389;
+  --button: #262624;
+  --button-hover: #32322f;
+  --button-side: #0f0f0e;
+  --button-edge: transparent;
+  --button-shine: rgb(255 255 255 / .12);
+  --main: #ff6a2b;
+  --main-hover: #ff7f47;
+  --main-side: #a83a0d;
+  --main-text: #161513;
+  --act-text: #ff8650;
+  --wash-sky: #0f1c38;
+  --wash-peach: #2e180c;
+  --wash-lilac: #1d1535;
+  --wash-mint: #0e2415;
+  --wash-honey: #261d08;
+  --ground: #100e0b;
+  --ink-block: #2b1509;
+  --ink-block-text: #fdf0e4;
+  --tint-violet: #1c1826;
+  --tint-blue: #151b2b;
+  --tint-mint: #12201a;
+  --tint-peach: #251b12;
+  --tint-rose: #25161c;
+  --tint-gray: #171717;
+  --c-ours: #f2622a;
+  --c-other: #6c86f5;
+  --c-third: #b88a2a;
+  --c-rest: #6f6b63;
+  --code-string: #e3c07f;
+  --code-name: #9fb1ff;
+  --good: #6cc48f;
+  --bad: #ff7d72;
+}
+.dark, .light { color: var(--text); }
+:root {
+  /* Headings and large numbers. It has one weight, so base.css stops the browser from faking a bolder one. */
+  --display: 'Vollkorn Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Nunito Sans Variable', system-ui, sans-serif;
+  --mono: 'Spline Sans Mono Variable', ui-monospace, Consolas, monospace;
+
+  --t-hero: clamp(2.75rem, 1.4rem + 5vw, 5.5rem);
+  --t-page: clamp(2.25rem, 1.5rem + 2.8vw, 3.75rem);
+  --t-title: clamp(1.75rem, 1.3rem + 1.7vw, 2.625rem);
+  --t-sub: 1.3125rem;
+  --t-lead: clamp(1.125rem, 1.05rem + .35vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-small: .9375rem;
+
+  --box: 14px;
+  --card-lift: 0 1px 0 rgb(17 24 39 / .06);
+  --small: 6px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --gap-section: clamp(72px, 9vw, 128px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}

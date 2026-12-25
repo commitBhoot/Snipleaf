@@ -1,0 +1,833 @@
+{
+ "budget": 1500,
+ "samples": [
+  {
+   "id": "incident.log",
+   "label": "Server log",
+   "question": "Why did checkout start failing?",
+   "lines": 1549,
+   "chars": 109471,
+   "before": 41941,
+   "kind": "log",
+   "packed": 28278,
+   "size": 28278,
+   "fits": false,
+   "method": "selected",
+   "lossless": false,
+   "after": 1472,
+   "totals": "Whole log: 1549 lines; INFO 1500, ERROR 48, WARN 1",
+   "kinds": 2,
+   "digest": 129,
+   "selected": 1342,
+   "keptLines": 38
+  },
+  {
+   "id": "services.json",
+   "label": "JSON",
+   "question": "Which services run a single replica, and who owns them?",
+   "lines": 686,
+   "chars": 17298,
+   "before": 5170,
+   "kind": "json",
+   "packed": 629,
+   "size": 629,
+   "fits": true,
+   "method": "packed-json",
+   "lossless": true,
+   "after": 629
+  },
+  {
+   "id": "select.py",
+   "label": "Python code",
+   "question": "How does the selection stay within the token budget?",
+   "lines": 513,
+   "chars": 22119,
+   "before": 6465,
+   "kind": "text",
+   "packed": null,
+   "size": 6465,
+   "fits": false,
+   "method": "selected",
+   "lossless": false,
+   "after": 1427,
+   "selected": 1427,
+   "keptLines": 109
+  }
+ ],
+ "outline": {
+  "file": "services.json",
+  "budget": 300,
+  "after": 225,
+  "text": "top level: list of 38 records\nfields: name, owner.email, owner.team, repository, health_url, image, region, replicas, autoscaling.enabled, autoscaling.max, tls, log_level\nsample: {\"name\":\"auth\",\"owner\":{\"email\":\"ana.ruiz@example.com\",\"team\":\"commerce\"},\"repository\":\"https://git.example.com/shop/auth\",\"health_url\":\"https://auth.internal.example.com/healthz\",\"image\":\"registry.example.com/shop/auth:2026.11\",\"region\":\"eu-west-1\",\"replicas\":3,\"autoscaling\":{\"enabled\":true,\"max\":10},\"tls\":true,\"log_level\":\"info\"}\nsample: {\"name\":\"billing\",\"owner\":{\"email\":\"li.wei@example.com\",\"team\":\"platform\"},\"repository\":\"https://git.example.com/shop/billing\",\"health_url\":\"https://billing.internal.example.com/healthz\",\"image\":\"registry.example.com/shop/billing:2026.11\",\"region\":\"eu-west-1\",\"replicas\":3,\"autoscaling\":{\"enabled\":true,\"max\":10},\"tls\":true,\"log_level\":\"info\"}"
+ },
+ "log": {
+  "from": 1457,
+  "before": 273,
+  "after": 252,
+  "chars": 779,
+  "legend": "#log id=template; after ---, each line: id + values for its <> in order. ^ = same as that position in the row above; =x is literal x",
+  "templates": [
+   "0=<> ERROR payment-api checkout failed: timed out after 5000ms waiting for a db connection from pool (5/5 in use) request=<>",
+   "1=<> INFO gateway POST /api/checkout status=503 ms=5022",
+   "2=<> INFO gateway GET /api/cart status=200 ms=<>"
+  ],
+  "rows": [
+   {
+    "row": "0 2026-11-03T03:17:34Z 6334be36",
+    "parts": [
+     [
+      "2026-11-03T03:17:34Z",
+      true
+     ],
+     [
+      " ERROR payment-api checkout failed: timed out after 5000ms waiting for a db connection from pool (5/5 in use) request=",
+      false
+     ],
+     [
+      "6334be36",
+      true
+     ]
+    ]
+   },
+   {
+    "row": "1 2026-11-03T03:17:34Z",
+    "parts": [
+     [
+      "2026-11-03T03:17:34Z",
+      true
+     ],
+     [
+      " INFO gateway POST /api/checkout status=503 ms=5022",
+      false
+     ]
+    ]
+   },
+   {
+    "row": "2 2026-11-03T03:17:36Z 20",
+    "parts": [
+     [
+      "2026-11-03T03:17:36Z",
+      true
+     ],
+     [
+      " INFO gateway GET /api/cart status=200 ms=",
+      false
+     ],
+     [
+      "20",
+      true
+     ]
+    ]
+   },
+   {
+    "row": "2 2026-11-03T03:17:38Z 17",
+    "parts": [
+     [
+      "2026-11-03T03:17:38Z",
+      true
+     ],
+     [
+      " INFO gateway GET /api/cart status=200 ms=",
+      false
+     ],
+     [
+      "17",
+      true
+     ]
+    ]
+   },
+   {
+    "row": "2 2026-11-03T03:17:41Z 25",
+    "parts": [
+     [
+      "2026-11-03T03:17:41Z",
+      true
+     ],
+     [
+      " INFO gateway GET /api/cart status=200 ms=",
+      false
+     ],
+     [
+      "25",
+      true
+     ]
+    ]
+   },
+   {
+    "row": "0 2026-11-03T03:17:42Z c12625c0",
+    "parts": [
+     [
+      "2026-11-03T03:17:42Z",
+      true
+     ],
+     [
+      " ERROR payment-api checkout failed: timed out after 5000ms waiting for a db connection from pool (5/5 in use) request=",
+      false
+     ],
+     [
+      "c12625c0",
+      true
+     ]
+    ]
+   },
+   {
+    "row": "1 2026-11-03T03:17:42Z",
+    "parts": [
+     [
+      "2026-11-03T03:17:42Z",
+      true
+     ],
+     [
+      " INFO gateway POST /api/checkout status=503 ms=5022",
+      false
+     ]
+    ]
+   },
+   {
+    "row": "0 2026-11-03T03:17:43Z 72681257",
+    "parts": [
+     [
+      "2026-11-03T03:17:43Z",
+      true
+     ],
+     [
+      " ERROR payment-api checkout failed: timed out after 5000ms waiting for a db connection from pool (5/5 in use) request=",
+      false
+     ],
+     [
+      "72681257",
+      true
+     ]
+    ]
+   }
+  ]
+ },
+ "json": {
+  "records": 4,
+  "total": 38,
+  "before": 540,
+  "after": 169,
+  "lines": [
+   "#table 4 records, one per line, cells in cols order; a.b = b inside a; const = same in all; derived = {column:{field:template}}, {} = that column's value",
+   "const {\"region\":\"eu-west-1\",\"replicas\":3,\"autoscaling\":{\"enabled\":true,\"max\":10},\"tls\":true,\"log_level\":\"info\"}",
+   "derived {\"name\":{\"repository\":\"https://git.example.com/shop/{}\",\"health_url\":\"https://{}.internal.example.com/healthz\",\"image\":\"registry.example.com/shop/{}:2026.11\"}}",
+   "cols name,owner.email,owner.team",
+   "auth,ana.ruiz@example.com,commerce",
+   "billing,li.wei@example.com,platform",
+   "cart,sam.okoro@example.com,platform",
+   "catalog,ana.ruiz@example.com,commerce"
+  ],
+  "fields": [
+   {
+    "field": "name",
+    "value": "\"auth\"",
+    "role": "column",
+    "from": null
+   },
+   {
+    "field": "owner.email",
+    "value": "\"ana.ruiz@example.com\"",
+    "role": "column",
+    "from": null
+   },
+   {
+    "field": "owner.team",
+    "value": "\"commerce\"",
+    "role": "column",
+    "from": null
+   },
+   {
+    "field": "repository",
+    "value": "\"https://git.example.com/shop/auth\"",
+    "role": "derived",
+    "from": "name"
+   },
+   {
+    "field": "health_url",
+    "value": "\"https://auth.internal.example.com/healthz\"",
+    "role": "derived",
+    "from": "name"
+   },
+   {
+    "field": "image",
+    "value": "\"registry.example.com/shop/auth:2026.11\"",
+    "role": "derived",
+    "from": "name"
+   },
+   {
+    "field": "region",
+    "value": "\"eu-west-1\"",
+    "role": "const",
+    "from": null
+   },
+   {
+    "field": "replicas",
+    "value": "3",
+    "role": "const",
+    "from": null
+   },
+   {
+    "field": "autoscaling.enabled",
+    "value": "true",
+    "role": "const",
+    "from": null
+   },
+   {
+    "field": "autoscaling.max",
+    "value": "10",
+    "role": "const",
+    "from": null
+   },
+   {
+    "field": "tls",
+    "value": "true",
+    "role": "const",
+    "from": null
+   },
+   {
+    "field": "log_level",
+    "value": "\"info\"",
+    "role": "const",
+    "from": null
+   }
+  ],
+  "order": {
+   "before": "[{\"b\":1,\"a\":2,\"note\":\"first record\"},{\"b\":3,\"a\":4,\"note\":\"second record\"},{\"a\":5,\"b\":6,\"note\":\"third record\"}]",
+   "after": "[{\"b\":1,\"a\":2,\"note\":\"first record\"},{\"b\":3,\"a\":4,\"note\":\"second record\"},{\"b\":6,\"a\":5,\"note\":\"third record\"}]"
+  }
+ },
+ "refused": [
+  "the same key twice in one object",
+  "decimals too long for a float",
+  "NaN",
+  "negative zero"
+ ],
+ "selection": {
+  "file": "select.py",
+  "question": "How does the selection stay within the token budget?",
+  "words": [
+   {
+    "word": "How",
+    "stems": []
+   },
+   {
+    "word": "does",
+    "stems": []
+   },
+   {
+    "word": "the",
+    "stems": []
+   },
+   {
+    "word": "selection",
+    "stems": [
+     "select"
+    ]
+   },
+   {
+    "word": "stay",
+    "stems": [
+     "stay"
+    ]
+   },
+   {
+    "word": "within",
+    "stems": [
+     "within"
+    ]
+   },
+   {
+    "word": "the",
+    "stems": []
+   },
+   {
+    "word": "token",
+    "stems": [
+     "token"
+    ]
+   },
+   {
+    "word": "budget",
+    "stems": [
+     "budget"
+    ]
+   }
+  ],
+  "lines": 513,
+  "sections": 36,
+  "pieces": 93,
+  "scored": 22,
+  "chosen": 21,
+  "budget": 1500,
+  "ranked": [
+   {
+    "name": "select",
+    "lines": "L491-496",
+    "section": 9.08,
+    "piece": 10.21,
+    "tokens": 113,
+    "kept": true
+   },
+   {
+    "name": "select",
+    "lines": "L509-513",
+    "section": 9.08,
+    "piece": 6.23,
+    "tokens": 99,
+    "kept": true
+   },
+   {
+    "name": "select",
+    "lines": "L497-502",
+    "section": 9.08,
+    "piece": 4.42,
+    "tokens": 113,
+    "kept": true
+   },
+   {
+    "name": "top level",
+    "lines": "L1-7",
+    "section": 7.53,
+    "piece": 5.89,
+    "tokens": 85,
+    "kept": true
+   },
+   {
+    "name": "top level",
+    "lines": "L15-18",
+    "section": 7.53,
+    "piece": 4.58,
+    "tokens": 61,
+    "kept": true
+   },
+   {
+    "name": "select",
+    "lines": "L503-508",
+    "section": 9.08,
+    "piece": 2.24,
+    "tokens": 99,
+    "kept": true
+   },
+   {
+    "name": "_pack",
+    "lines": "L448-453",
+    "section": 5.2,
+    "piece": 5.17,
+    "tokens": 53,
+    "kept": true
+   },
+   {
+    "name": "outline",
+    "lines": "L486-488",
+    "section": 3.93,
+    "piece": 4.8,
+    "tokens": 38,
+    "kept": true
+   },
+   {
+    "name": "Selection",
+    "lines": "L21-26",
+    "section": 4.09,
+    "piece": 4.05,
+    "tokens": 43,
+    "kept": true
+   },
+   {
+    "name": "_pack",
+    "lines": "L436-441",
+    "section": 5.2,
+    "piece": 2.64,
+    "tokens": 33,
+    "kept": true
+   },
+   {
+    "name": "top level",
+    "lines": "L8-13",
+    "section": 7.53,
+    "piece": 0,
+    "tokens": 30,
+    "kept": true
+   },
+   {
+    "name": "_paragraphs",
+    "lines": "L234-239",
+    "section": 3.44,
+    "piece": 3.79,
+    "tokens": 74,
+    "kept": true
+   },
+   {
+    "name": "_pack",
+    "lines": "L442-447",
+    "section": 5.2,
+    "piece": 1.94,
+    "tokens": 74,
+    "kept": true
+   },
+   {
+    "name": "_pack",
+    "lines": "L430-435",
+    "section": 5.2,
+    "piece": 1.92,
+    "tokens": 75,
+    "kept": true
+   },
+   {
+    "name": "_outline",
+    "lines": "L481-483",
+    "section": 3.17,
+    "piece": 2.34,
+    "tokens": 43,
+    "kept": true
+   },
+   {
+    "name": "_outline",
+    "lines": "L469-474",
+    "section": 3.17,
+    "piece": 2.31,
+    "tokens": 111,
+    "kept": true
+   },
+   {
+    "name": "_pack",
+    "lines": "L454",
+    "section": 5.2,
+    "piece": 0,
+    "tokens": 4,
+    "kept": true
+   },
+   {
+    "name": "_outline",
+    "lines": "L475-480",
+    "section": 3.17,
+    "piece": 1.96,
+    "tokens": 66,
+    "kept": true
+   },
+   {
+    "name": "_outline",
+    "lines": "L457-462",
+    "section": 3.17,
+    "piece": 1.79,
+    "tokens": 96,
+    "kept": true
+   },
+   {
+    "name": "_paragraphs",
+    "lines": "L240-245",
+    "section": 3.44,
+    "piece": 0,
+    "tokens": 46,
+    "kept": true
+   },
+   {
+    "name": "_paragraphs",
+    "lines": "L246",
+    "section": 3.44,
+    "piece": 0,
+    "tokens": 5,
+    "kept": true
+   },
+   {
+    "name": "_outline",
+    "lines": "L463-468",
+    "section": 3.17,
+    "piece": 0,
+    "tokens": 67,
+    "kept": false
+   }
+  ],
+  "runs": [
+   {
+    "name": "top level",
+    "from": 1,
+    "to": 18,
+    "tokens": 178
+   },
+   {
+    "name": "Selection",
+    "from": 21,
+    "to": 26,
+    "tokens": 43
+   },
+   {
+    "name": "_paragraphs",
+    "from": 234,
+    "to": 246,
+    "tokens": 125
+   },
+   {
+    "name": "_pack",
+    "from": 430,
+    "to": 454,
+    "tokens": 241
+   },
+   {
+    "name": "_outline",
+    "from": 457,
+    "to": 462,
+    "tokens": 96
+   },
+   {
+    "name": "_outline",
+    "from": 469,
+    "to": 483,
+    "tokens": 221
+   },
+   {
+    "name": "outline",
+    "from": 486,
+    "to": 488,
+    "tokens": 38
+   },
+   {
+    "name": "select",
+    "from": 491,
+    "to": 513,
+    "tokens": 424
+   }
+  ],
+  "firstPass": {
+   "pieces": 20,
+   "tokens": 1421
+  },
+  "final": 1427
+ },
+ "merge": {
+  "word": "rebalancing",
+  "steps": [
+   {
+    "parts": [
+     "r",
+     "e",
+     "b",
+     "a",
+     "l",
+     "a",
+     "n",
+     "c",
+     "i",
+     "n",
+     "g"
+    ],
+    "joined": null,
+    "rank": null
+   },
+   {
+    "parts": [
+     "r",
+     "e",
+     "b",
+     "a",
+     "l",
+     "a",
+     "n",
+     "c",
+     "in",
+     "g"
+    ],
+    "joined": 8,
+    "rank": 258
+   },
+   {
+    "parts": [
+     "re",
+     "b",
+     "a",
+     "l",
+     "a",
+     "n",
+     "c",
+     "in",
+     "g"
+    ],
+    "joined": 0,
+    "rank": 264
+   },
+   {
+    "parts": [
+     "re",
+     "b",
+     "a",
+     "l",
+     "an",
+     "c",
+     "in",
+     "g"
+    ],
+    "joined": 4,
+    "rank": 270
+   },
+   {
+    "parts": [
+     "re",
+     "b",
+     "al",
+     "an",
+     "c",
+     "in",
+     "g"
+    ],
+    "joined": 2,
+    "rank": 280
+   },
+   {
+    "parts": [
+     "re",
+     "b",
+     "al",
+     "an",
+     "c",
+     "ing"
+    ],
+    "joined": 5,
+    "rank": 289
+   },
+   {
+    "parts": [
+     "re",
+     "b",
+     "al",
+     "anc",
+     "ing"
+    ],
+    "joined": 3,
+    "rank": 1054
+   },
+   {
+    "parts": [
+     "re",
+     "b",
+     "al",
+     "ancing"
+    ],
+    "joined": 3,
+    "rank": 12551
+   },
+   {
+    "parts": [
+     "re",
+     "bal",
+     "ancing"
+    ],
+    "joined": 1,
+    "rank": 13738
+   }
+  ],
+  "ids": [
+   264,
+   13738,
+   12551
+  ],
+  "vocabulary": 199998
+ },
+ "fallback": [
+  {
+   "file": "incident.log",
+   "tokens": 41941,
+   "estimate": 27368
+  },
+  {
+   "file": "services.json",
+   "tokens": 5170,
+   "estimate": 4325
+  },
+  {
+   "file": "select.py",
+   "tokens": 6465,
+   "estimate": 5539
+  }
+ ],
+ "commands": [
+  {
+   "argv": [
+    "pytest",
+    "-q"
+   ],
+   "refusal": null
+  },
+  {
+   "argv": [
+    "git",
+    "diff",
+    "--output=notes.txt"
+   ],
+   "refusal": "git option not allowed: --output=notes.txt"
+  },
+  {
+   "argv": [
+    "git",
+    "show",
+    "HEAD:.env"
+   ],
+   "refusal": "refusing a secret file: HEAD:.env"
+  },
+  {
+   "argv": [
+    "pytest",
+    "../other"
+   ],
+   "refusal": "path must be relative and inside the working directory: ../other"
+  },
+  {
+   "argv": [
+    "curl",
+    "example.com"
+   ],
+   "refusal": "command is not on the allow list"
+  }
+ ],
+ "masked": {
+  "before": "DATABASE_URL=postgres://shop:not-a-real-password@db/shop",
+  "after": "DATABASE_URL=postgres://shop:[MASKED]@db/shop"
+ },
+ "allowed": [
+  "git status",
+  "git diff",
+  "git log",
+  "git show",
+  "pytest",
+  "python -m pytest",
+  "ruff check",
+  "mypy",
+  "npm test",
+  "cargo test",
+  "go test"
+ ],
+ "bench": {
+  "vowels": {
+   "before": 8566,
+   "after": 14603
+  },
+  "filler": {
+   "before": 8566,
+   "after": 7007
+  },
+  "file": "argparse.py",
+  "questions": 15,
+  "atPercent": [
+   2,
+   5,
+   10,
+   20
+  ],
+  "pieces": [
+   73,
+   73,
+   93,
+   93
+  ],
+  "sections": [
+   80,
+   87,
+   87,
+   93
+  ],
+  "both": [
+   93,
+   100,
+   100,
+   100
+  ]
+ }
+}

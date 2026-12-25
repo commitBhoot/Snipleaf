@@ -1,0 +1,55 @@
+.about-repo { margin-top: 20px; }
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.about-grid > .wide { grid-column: span 2; } .about-grid > .all { grid-column: 1 / -1; }
+@media (min-width: 760px) { .all .about-gaps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* An opened card grows alone, without stretching its neighbours */
+.about-grid:has(.more[open]) { align-items: start; }
+.about-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.about-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--box); background: var(--desk); box-shadow: var(--card-lift); }
+.about-card.dark { background: var(--window); }
+.about-card h2 { font-size: 1.375rem; line-height: 1.2; }
+.about-card p { color: var(--soft); line-height: 1.5; }
+.about-card p a, .about-chart .hint a { color: var(--act-text); }
+.about-card b { color: var(--text); }
+.about-card .code { background: var(--panel); }
+.about-card .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.about-card .more { margin: auto 0 -8px; border: 0; }
+.about-card .more summary { align-items: center; justify-content: flex-start; flex-direction: row-reverse; gap: 8px; width: fit-content; min-height: 40px; padding: 4px 0; color: var(--act-text); font: 500 .9375rem/1.35 var(--sans); }
+.about-card .more summary::after { color: inherit; font-size: 1.125rem; }
+.about-card .more > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 4px 0 12px; font-size: .9375rem; }
+
+.about-never { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; align-content: space-evenly; gap: 20px; }
+.about-never .key { font-size: 1.1875rem; }
+.about-never li { display: grid; justify-items: start; gap: 8px; }
+
+.about-flow { display: grid; gap: 18px; padding-block: 4px; }
+.about-flow li { position: relative; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--desk); font-size: .9375rem; line-height: 1.35; text-align: center; }
+.about-flow li:nth-child(2) { background: var(--act); color: var(--ink); font-weight: 600; }
+.about-flow li + li::before { content: ''; position: absolute; left: calc(50% - 1px); top: -16px; width: 2px; height: 14px; background: var(--line-strong); }
+.about-note code { padding: 0; background: none; color: var(--text); font-size: .875rem; }
+.about-chart { display: grid; }
+
+.about-folders > div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; padding-block: 7px; border-top: 1px solid var(--line); }
+.about-folders > div:first-child { border-top: 0; }
+.about-folders dt code { padding: 0; background: none; font-size: .9375rem; }
+.about-folders dd { color: var(--soft); font-size: .9375rem; line-height: 1.4; }
+
+.about-gaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.about-gaps dt { font-weight: 600; }
+.about-gaps dd { color: var(--soft); font-size: .9375rem; line-height: 1.45; }
+
+@media (max-width: 1000px) {
+  .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+}
+@media (max-width: 640px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-grid > .wide { grid-column: auto; }
+  .about-card { padding: 20px 18px; }
+}
+@media (max-width: 420px) { .about-gaps { grid-template-columns: minmax(0, 1fr); } }
+
+/* The PowerShell or macOS switch on a command */
+.systems { display: flex; gap: 2px; margin-left: -8px; }
+.systems button.plain { min-height: 40px; color: var(--faint); font-size: .875rem; }
+.systems button.plain[aria-pressed='true'] { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--act); text-decoration-thickness: 2px; text-underline-offset: .5em; }
+[data-motion='on'] .systems button { transition: color .2s; }

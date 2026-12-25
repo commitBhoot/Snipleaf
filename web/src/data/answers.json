@@ -1,0 +1,33 @@
+{
+ "measured": "2026-12-24",
+ "model": "gpt-6-luna",
+ "rows": [
+  {
+   "kind": "Wikipedia articles, 500-token excerpt",
+   "short": "Excerpt",
+   "questions": 100,
+   "fullRight": 90,
+   "shortRight": 86,
+   "fullTokens": 742559,
+   "shortTokens": 53661
+  },
+  {
+   "kind": "Server logs, packed",
+   "short": "Packed",
+   "questions": 100,
+   "fullRight": 98,
+   "shortRight": 99,
+   "fullTokens": 728871,
+   "shortTokens": 286785
+  },
+  {
+   "kind": "JSON records, packed",
+   "short": "Packed",
+   "questions": 100,
+   "fullRight": 98,
+   "shortRight": 98,
+   "fullTokens": 1137322,
+   "shortTokens": 229399
+  }
+ ]
+}

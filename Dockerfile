@@ -1,6 +1,9 @@
 FROM node:22-slim AS web
 WORKDIR /src
+ARG VITE_REPO_URL=https://github.com/commitBhoot/Snipleaf
+ENV VITE_REPO_URL=$VITE_REPO_URL
 COPY engine engine
+COPY bench bench
 COPY server/samples server/samples
 COPY web web
 RUN cd web && npm ci && npm run build

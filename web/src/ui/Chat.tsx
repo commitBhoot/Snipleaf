@@ -52,7 +52,7 @@ export const Chat = memo(function Chat() {
       <section className="chat" role="dialog" aria-label="Ask a question" hidden={!open} onKeyDown={e => { if (e.key === 'Escape') close() }}>
         <div className="chat-head">
           <div><h2>Questions</h2><p>Prepared answers about this project</p></div>
-          <button type="button" className="close" onClick={close} aria-label="Close chat"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
+          <button type="button" className="chat-close" onClick={close} aria-label="Close chat"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
         </div>
         <div ref={box} className="chat-log" role="log" aria-live="polite" tabIndex={0} aria-label="Conversation">
           {log.map((m, i) => m.from === 'you' ? <p key={i} className="you">{m.text}</p> : (

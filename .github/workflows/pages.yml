@@ -1,4 +1,4 @@
-name: Publish demo
+name: Tests
 on:
   push:
     branches: [main]
@@ -36,28 +36,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/src/data/tokenizers.json
           git diff --cached --quiet || { git commit -m "Update tokenizer comparison"; git push; }
-  publish:
-    needs: [test, refresh]
-    if: ${{ !cancelled() && needs.test.result == 'success' }}   # a failed refresh still publishes the last good data
-    runs-on: ubuntu-latest
-    permissions: { contents: write, pages: write }
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: main }
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci && npm run build
-        working-directory: web
-        env:
-          VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-      - name: Publish web/dist as the gh-pages branch
-        working-directory: web/dist
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          touch .nojekyll
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Publish ${{ github.sha }}"
-          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}.git" gh-pages
-          gh api -X POST "repos/${{ github.repository }}/pages/builds"   # a push made by a workflow may not start the build by itself

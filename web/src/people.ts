@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-/** Copies of the site without a server (GitHub Pages, a Hugging Face Space) cannot count, so they do not try. */
-const alone = /\.(github\.io|hf\.space)$/.test(location.hostname)
+/** Copies of the site without a server (GitHub Pages, Vercel, a Hugging Face Space) cannot count, so they do not try. */
+const alone = /\.(github\.io|vercel\.app|hf\.space)$/.test(location.hostname)
 
 /** Counts the visit, and tells whether there is a server that can count MCP setups too. */
 const visit: Promise<boolean> = alone ? Promise.resolve(false) : fetch('/api/visit', { method: 'POST' }).then(r => r.ok, () => false)

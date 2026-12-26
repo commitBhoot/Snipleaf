@@ -19,4 +19,5 @@ RUN pip install --no-cache-dir -e engine -e server \
  && useradd --no-create-home app && chown -R app /app/.tiktoken
 USER app
 EXPOSE 8000
-CMD ["sh", "-c", "exec uvicorn snipleaf_server.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# --forwarded-allow-ips '': uvicorn must not trust X-Forwarded-For; the app derives the client from PROXY_HOPS itself
+CMD ["sh", "-c", "exec uvicorn snipleaf_server.main:app --host 0.0.0.0 --port ${PORT:-8000} --forwarded-allow-ips ''"]

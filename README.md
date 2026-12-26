@@ -1,8 +1,12 @@
 # Snipleaf
 
-**Try it: [snipleaf.vercel.app](https://snipleaf.vercel.app)** ([copy on GitHub Pages](https://commitbhoot.github.io/Snipleaf/))
+> Cut the tokens. Keep the answer.
 
-Send an AI model fewer tokens and keep the part that matters. Snipleaf picks a method for each kind of text:
+**[Try it live → snipleaf.vercel.app](https://snipleaf.vercel.app)** · [benchmarks](https://snipleaf.vercel.app/#/benchmarks) · [how it works](https://snipleaf.vercel.app/#/how)
+
+[![Snipleaf](docs/hero.png)](https://snipleaf.vercel.app)
+
+Send an AI model fewer tokens and keep the part that matters. Paste a log, JSON or code, and Snipleaf often cuts 90%+ of the tokens while keeping the line that answers your question. It runs in your browser — nothing is uploaded, and there is no sign-up. Snipleaf picks a method for each kind of text:
 
 | Text | Method | Loses anything? |
 |---|---|---|

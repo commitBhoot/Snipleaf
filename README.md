@@ -6,7 +6,7 @@
 
 [![Snipleaf](docs/hero.png)](https://snipleaf.vercel.app)
 
-Send an AI model fewer tokens and keep the part that matters. Paste a log, JSON or code, and Snipleaf often cuts 90%+ of the tokens while keeping the line that answers your question. It runs in your browser — nothing is uploaded, and there is no sign-up. Snipleaf picks a method for each kind of text:
+Send an AI model fewer tokens and keep the part that matters. In our tests it cut logs by 61% and JSON by 80%, and the model answered as well as with the full text ([benchmarks](#benchmarks)). The website runs in your browser, so nothing you paste is uploaded. Snipleaf picks a method for each kind of text:
 
 | Text | Method | Loses anything? |
 |---|---|---|

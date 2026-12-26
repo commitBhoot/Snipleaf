@@ -8,7 +8,7 @@ import { Chat } from './ui/Chat'
 import { PageHead, Problem } from './ui/Parts'
 import { Footer, TopBar } from './ui/Shell'
 
-const titles: Record<PageId, string> = { home: 'Snipleaf: send AI models less text', playground: 'Playground', benchmarks: 'Benchmarks', how: 'How it works', about: 'About' }
+const titles: Record<PageId, string> = { home: 'Snipleaf: cut the tokens, keep the answer', playground: 'Playground', benchmarks: 'Benchmarks', how: 'How it works', about: 'About' }
 const files: Record<PageId, () => Promise<{ default: ComponentType }>> = {
   home: () => import('./pages/Home'),
   playground: () => import('./pages/Playground'),

@@ -1,6 +1,6 @@
 # Snipleaf
 
-**Try it: [commitbhoot.github.io/Snipleaf](https://commitbhoot.github.io/Snipleaf/)**
+**Try it: [snipleaf.vercel.app](https://snipleaf.vercel.app)** ([copy on GitHub Pages](https://commitbhoot.github.io/Snipleaf/))
 
 Send an AI model fewer tokens and keep the part that matters. Snipleaf picks a method for each kind of text:
 
@@ -59,7 +59,7 @@ short = compress(text, question, budget=1000, path="app.log").text
 
 ## Publish
 
-- **Website:** push to GitHub. The workflow runs the tests and publishes `web/` as the `gh-pages` branch, which GitHub Pages serves.
+- **Website:** push to GitHub. The workflow runs the tests and publishes `web/` as the `gh-pages` branch, which GitHub Pages serves. Vercel publishes the same folder on every push, with Root Directory `web` and `VITE_REPO_URL` set to the repository address.
 - **Hugging Face:** `python scripts/publish_space.py yourname/snipleaf` uploads the built page to a free static Space (private until you add `--public`).
 - **AWS:** paste `scripts/ec2.sh` into User data when you launch an EC2 server. It starts the site, the agent and Redis behind HTTPS. Not yet tried on a real server.
 - **Agent:** `render.yaml` describes the app and its Redis store for Render, and `docker-compose.yml` runs both locally.

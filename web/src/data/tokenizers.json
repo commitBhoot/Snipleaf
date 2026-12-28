@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "samples": [
   {
    "id": "incident.log",
@@ -99,12 +99,12 @@
   },
   {
    "id": "Qwen",
-   "model": "Qwen3.8-Flash-Next",
+   "model": "Qwen3.8-27B",
    "org": "Alibaba Qwen",
    "usedBy": [],
    "open": true,
-   "released": "2026-08-24",
-   "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+   "released": "2026-08-05",
+   "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
    "vocab": 248077,
    "fingerprint": "0997f410c57a",
    "counts": {
@@ -474,6 +474,12 @@
   }
  ],
  "history": [
+  {
+   "date": "2026-12-28",
+   "added": [
+    "Qwen3.8-27B"
+   ]
+  },
   {
    "date": "2026-12-24",
    "added": [
